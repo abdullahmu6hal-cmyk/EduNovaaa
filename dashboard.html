@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopzone Learning - Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+}
+
+header {
+    background: #071b3a;
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    color: #38bdf8;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+.container {
+    padding: 40px 7%;
+}
+
+.welcome {
+    background: linear-gradient(120deg, #071b3a, #1264a3);
+    color: white;
+    padding: 35px;
+    border-radius: 15px;
+    margin-bottom: 35px;
+}
+
+.welcome h1 {
+    margin-bottom: 12px;
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #071b3a;
+}
+
+.courses {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.course {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000012;
+}
+
+.course h3 {
+    color: #075985;
+    margin-bottom: 12px;
+}
+
+.course p {
+    color: #555;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+button {
+    background: #087db8;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #071b3a;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #666;
+}
+</style>
+</head>
+
+<body>
+
+
+<header>
+    <h2>Shopzone Learning</h2>
+
+    <div>
+        <a href="my-courses.html">My Courses</a>
+        <a href="profile.html">My Profile</a>
+        <a href="notifications.html" class="notification">
+    🔔 Notifications
+</a>
+
+        <a href="profile.html" class="user-menu">
+            <img id="navPhoto"
+            src="https://placehold.co/35x35/DBEAFE/1D4ED8?text=S">
+            <span id="navName">Student</span>
+        </a>
+
+        <a href="login.html">Logout</a>
+    </div>
+</header>
+
+<style>
+    header div {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    header a {
+        color: white;
+        text-decoration: none;
+    }
+
+    .user-menu {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .user-menu img {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+</style>
+
+<script>
+    document.getElementById("navName").innerText =
+        localStorage.getItem("studentName") || "Student";
+
+    document.getElementById("navPhoto").src =
+        localStorage.getItem("studentPhoto") ||
+        "https://placehold.co/35x35/DBEAFE/1D4ED8?text=S";
+</script>
+
+
+<div class="container">
+
+    <div class="welcome">
+        <h1>Welcome to Your Dashboard!</h1>
+        <p>Learn new skills and build your future with Shopzone Learning.</p>
+    </div>
+
+    <h2>Available Courses</h2>
+
+    <div class="courses">
+
+        <div class="course">
+            <h3>HTML Course</h3>
+            <p>Learn how to create professional websites using HTML.</p>
+            <button onclick="window.location.href='html-class.html'">
+Join Class
+            </button>
+        </div>
+
+        <div class="course">
+            <h3>CSS Course</h3>
+            <p>Learn website designing, colors, layouts and styling.</p>
+            <button onclick="window.location.href='css-class.html'">
+Join Class
+</button>
+        </div>
+
+        <div class="course">
+            <h3>JavaScript Course</h3>
+            <p>Learn programming and make websites interactive.</p>
+            <button onclick="window.location.href='javascript-class.html'">
+Join Class
+</button>
+        </div>
+
+        <div class="course">
+            <h3>Python Course</h3>
+            <p>Start learning programming with Python.</p>
+            <button onclick="window.location.href='python-class.html'">
+Join Class
+</button>
+        </div>
+
+        <div class="course">
+            <h3>MS Office Course</h3>
+            <p>Learn Word, Excel and PowerPoint.</p>
+            <button onclick="window.location.href='ms-office-class.html'">
+Join Class
+</button>
+        </div>
+
+        <div class="course">
+            <h3>Web Development</h3>
+            <p>Learn how to build complete professional websites.</p>
+            <button onclick="window.location.href='web-development-class.html'">
+Join Class
+</button>
+</button>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    © 2026 Shopzone Learning. All Rights Reserved.
+</footer>
+
+<script>
+function joinCourse(course) {
+    alert("You selected " + course + " course!");
+}
+</script>
+
+</body>
+</html>

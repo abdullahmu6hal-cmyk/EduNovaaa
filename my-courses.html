@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Courses - Shopzone Learning</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+}
+
+header {
+    background: #071b3a;
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    color: #38bdf8;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+.container {
+    padding: 40px 7%;
+}
+
+h1 {
+    color: #071b3a;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.courses {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.course {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px #00000012;
+}
+
+.course h3 {
+    color: #087cf5;
+}
+
+.course p {
+    color: #555;
+    line-height: 1.5;
+}
+
+.course button {
+    background: #087cf5;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.course button:hover {
+    background: #071b3a;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Shopzone Learning</h2>
+    <a href="dashboard.html">← Dashboard</a>
+</header>
+
+<div class="container">
+
+    <h1>My Courses</h1>
+
+    <p class="subtitle">
+        Welcome to your learning area. Continue your learning journey!
+    </p>
+
+    <div class="courses">
+
+        <div class="course">
+            <h3>HTML Course</h3>
+            <p>Learn website structure and HTML basics.</p>
+            <button onclick="location.href='html-class.html'">
+                Open Course
+            </button>
+        </div>
+
+        <div class="course">
+            <h3>CSS Course</h3>
+            <p>Learn website styling and designing.</p>
+            <button onclick="location.href='css-class.html'">
+                Open Course
+            </button>
+        </div>
+
+        <div class="course">
+            <h3>JavaScript Course</h3>
+            <p>Learn interactive website programming.</p>
+            <button onclick="location.href='javascript-class.html'">
+                Open Course
+            </button>
+        </div>
+
+        <div class="course">
+            <h3>Python Course</h3>
+            <p>Learn Python programming basics.</p>
+            <button onclick="location.href='python-class.html'">
+                Open Course
+            </button>
+        </div>
+
+        <div class="course">
+            <h3>MS Office Course</h3>
+            <p>Learn Word, Excel and PowerPoint.</p>
+            <button onclick="location.href='ms-office-class.html'">
+                Open Course
+            </button>
+        </div>
+
+        <div class="course">
+            <h3>Web Development</h3>
+            <p>Learn how to build complete websites.</p>
+            <button onclick="location.href='web-development-class.html'">
+                Open Course
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Shopzone Learning. All Rights Reserved.
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile - Shopzone Learning</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+        }
+
+        header {
+            background: #101c3a;
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px #00000012;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #dbeafe;
+            margin-bottom: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0 18px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin: 8px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .courses {
+            background: white;
+            margin-top: 25px;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .course {
+            padding: 12px;
+            margin: 10px 0;
+            background: #f1f5f9;
+            border-radius: 7px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            background: #101c3a;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Shopzone Learning</h2>
+    <a href="dashboard.html">Dashboard</a>
+</header>
+
+<div class="container">
+
+    <div class="profile-card">
+
+        <h1>My Profile</h1>
+
+        <img id="profilePic"
+        class="avatar"
+        src="https://placehold.co/120x120/DBEAFE/1D4ED8?text=Student">
+
+        <br>
+
+        <input type="file" id="photoInput" accept="image/*">
+
+        <label>Full Name</label>
+        <input type="text" id="studentName"
+        value="Student Name">
+
+        <label>Email Address</label>
+        <input type="email" id="studentEmail"
+        value="student@example.com">
+
+        <button onclick="saveProfile()">Save Profile</button>
+
+        <p id="message"></p>
+
+    </div>
+
+    <div class="courses">
+
+        <h2>My Courses</h2>
+
+        <div class="course">HTML Development</div>
+        <div class="course">CSS Designing</div>
+        <div class="course">JavaScript</div>
+        <div class="course">Python</div>
+        <div class="course">MS Office</div>
+        <div class="course">Web Development</div>
+
+    </div>
+
+    <a href="dashboard.html" class="back">
+        Back to Dashboard
+    </a>
+
+</div>
+
+<script>
+
+    const nameInput = document.getElementById("studentName");
+    const emailInput = document.getElementById("studentEmail");
+    const photoInput = document.getElementById("photoInput");
+    const profilePic = document.getElementById("profilePic");
+
+    nameInput.value = localStorage.getItem("studentName") || "Student Name";
+    emailInput.value = localStorage.getItem("studentEmail") || "student@example.com";
+
+    const savedPhoto = localStorage.getItem("studentPhoto");
+
+    if (savedPhoto) {
+        profilePic.src = savedPhoto;
+    }
+
+    photoInput.addEventListener("change", function() {
+        const file = this.files[0];
+
+        if (file && file.type.startsWith("image/")) {
+            const reader = new FileReader();
+
+            reader.onload = function() {
+                profilePic.src = reader.result;
+            };
+
+            reader.readAsDataURL(file);
+        }
+    });
+
+    function saveProfile() {
+
+        if (!nameInput.value.trim() || !emailInput.value.trim()) {
+            document.getElementById("message").innerText =
+            "Please enter your name and email.";
+            return;
+        }
+
+        localStorage.setItem("studentName", nameInput.value);
+        localStorage.setItem("studentEmail", emailInput.value);
+
+        if (photoInput.files[0]) {
+            localStorage.setItem("studentPhoto", profilePic.src);
+        }
+
+        document.getElementById("message").innerText =
+        "Profile saved successfully!";
+    }
+
+</script>
+
+</body>
+</html>

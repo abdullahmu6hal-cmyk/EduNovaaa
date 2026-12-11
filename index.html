@@ -1,0 +1,754 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shopzone Learning</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar-brand {
+            font-size: 35px;
+            font-weight: bold;
+        }
+
+        .container-fluid {
+            background-color: #3A506B;
+        }
+
+        .d-flex {
+            max-width: 380px;
+            width: 100%;
+        }
+
+        /* HERO SECTION */
+
+        .hero-video {
+            width: 100%;
+            height: 500px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            border-radius: 25px;
+            margin-top: 15px;
+        }
+
+        .hero-video video {
+            width: 60%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .side-pic {
+            width: 40%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-text {
+            position: absolute;
+            top: 50%;
+            left: 30%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            width: 55%;
+            text-shadow: 2px 2px 5px black;
+        }
+
+        .hero-text h1 {
+            font-size: 42px;
+            font-weight: bold;
+        }
+
+        .hero-text p {
+            font-size: 20px;
+        }
+
+        /* FEATURES */
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            padding: 30px 20px;
+        }
+
+        .feature-box {
+            background: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px #ddd;
+        }
+
+        .feature-box h2 {
+            color: #092b55;
+            font-size: 20px;
+        }
+
+        .feature-box p {
+            color: #555;
+        }
+
+        /* COURSES */
+
+        .courses-heading {
+            text-align: center;
+            color: #092b55;
+            margin-top: 40px;
+        }
+
+        .courses-text {
+            text-align: center;
+        }
+
+        .courses {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            padding: 20px;
+        }
+
+        .course-box {
+            background: #092b55;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 12px;
+        }
+
+        .course-box h2 {
+            font-size: 28px;
+        }
+
+        /* HOW WE WORK */
+
+        .how-section {
+            background: #101c3a;
+            color: white;
+            padding: 65px 25px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .how-section h1 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .how-intro {
+            color: #cbd5e1;
+            max-width: 650px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+
+        .how-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .how-card {
+            background: white;
+            color: #101c3a;
+            padding: 30px 20px;
+            border-radius: 14px;
+            transition: 0.3s;
+        }
+
+        .how-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .how-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .how-card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .how-button {
+            display: inline-block;
+            margin-top: 40px;
+            background: #2563eb;
+            color: white;
+            padding: 14px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .how-button:hover {
+            background: #1d4ed8;
+            color: white;
+        }
+
+        /* WHY CHOOSE */
+
+        .why-section {
+            padding: 60px 25px;
+            text-align: center;
+            background: #f1f5f9;
+        }
+
+        .why-section h1 {
+            color: #101c3a;
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .why-section > p {
+            color: #64748b;
+        }
+
+        .why-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        .why-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #00000010;
+            transition: 0.3s;
+        }
+
+        .why-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .why-card h2 {
+            font-size: 40px;
+            color: #2563eb;
+        }
+
+        .why-card h3 {
+            color: #2563eb;
+            font-size: 21px;
+        }
+
+        .why-card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 768px) {
+            .hero-video {
+                height: 350px;
+            }
+
+            .hero-video video {
+                width: 100%;
+            }
+
+            .side-pic {
+                display: none;
+            }
+
+            .hero-text {
+                left: 50%;
+                width: 90%;
+            }
+
+            .hero-text h1 {
+                font-size: 28px;
+            }
+
+            .features,
+            .courses,
+            .how-cards,
+            .why-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .features,
+            .courses,
+            .how-cards,
+            .why-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+.customer-feedback {
+    background: #f1f5f9;
+    padding: 45px 20px;
+    text-align: center;
+    margin-top: 50px;
+}
+
+.customer-feedback h2 {
+    color: #101c3a;
+    font-size: 32px;
+}
+
+.customer-feedback p {
+    color: #64748b;
+}
+
+.feedback-options {
+    margin: 25px 0;
+}
+
+.feedback-options button {
+    padding: 12px 18px;
+    margin: 6px;
+    border: none;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+}
+
+.customer-feedback textarea {
+    width: 90%;
+    max-width: 550px;
+    height: 110px;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.submit-review {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    margin-top: 12px;
+    cursor: pointer;
+}
+
+.site-footer {
+    background: #101c3a;
+    color: white;
+    padding: 50px 25px 20px;
+    margin-top: 50px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.footer-container h3 {
+    color: #60a5fa;
+    margin-bottom: 20px;
+}
+
+.footer-container p {
+    color: #cbd5e1;
+    line-height: 1.7;
+}
+
+.footer-bottom {
+    border-top: 1px solid #475569;
+    margin-top: 30px;
+    padding-top: 20px;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="index.html">
+            Shopzone
+        </a>
+
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent">
+
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="my-courses.html">Courses</a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#"
+                        role="button" data-bs-toggle="dropdown">
+                        More
+                    </a>
+
+                    <ul class="dropdown-menu">
+                        <li><a href="help.html" class="dropdown-item">Help Center</a></li>
+                        <li><a href="reviews.html" class="dropdown-item">Reviews</a></li>
+                        <li><a href="login.html" class="dropdown-item">Login</a></li>
+                    </ul>
+                </li>
+
+            </ul>
+
+            <form class="d-flex" id="searchForm" role="search">
+
+                <input class="form-control me-2"
+                    id="searchInput"
+                    type="search"
+                    placeholder="Search courses...">
+
+                <button class="btn btn-outline-success" type="submit">
+                    Search
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+</nav>
+
+<div id="searchResults" style="
+    display:none;
+    background:white;
+    padding:20px;
+    margin:15px;
+    border-radius:10px;
+    box-shadow:0 3px 12px #00000020;
+"></div>
+
+<!-- SEARCH SCRIPT -->
+
+<script>
+const searchItems = [
+    {name:"HTML Course", link:"html-class.html", keywords:"html web coding"},
+    {name:"CSS Course", link:"css-class.html", keywords:"css design styling"},
+    {name:"JavaScript Course", link:"javascript-class.html", keywords:"javascript js coding"},
+    {name:"Python Course", link:"python-class.html", keywords:"python programming"},
+    {name:"MS Office Course", link:"ms-office-class.html", keywords:"ms office word excel powerpoint"},
+    {name:"Web Development", link:"web-development-class.html", keywords:"website development"},
+    {name:"My Courses", link:"my-courses.html", keywords:"courses classes"},
+    {name:"My Profile", link:"profile.html", keywords:"profile student account"},
+    {name:"Help Center", link:"help.html", keywords:"help support"},
+    {name:"Reviews", link:"reviews.html", keywords:"reviews feedback"}
+];
+
+document.getElementById("searchForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let query = document.getElementById("searchInput").value.toLowerCase().trim();
+    let resultsBox = document.getElementById("searchResults");
+
+    resultsBox.style.display = "block";
+
+    if (query === "") {
+        resultsBox.innerHTML = "<h3>Please enter something to search.</h3>";
+        return;
+    }
+
+    let results = searchItems.filter(item =>
+        item.name.toLowerCase().includes(query) ||
+        item.keywords.includes(query)
+    );
+
+    if (results.length > 0) {
+
+        resultsBox.innerHTML = "<h3>Search Results</h3>";
+
+        results.forEach(item => {
+            resultsBox.innerHTML += `
+                <p>
+                    <a href="${item.link}" style="color:#2563eb;">
+                        ${item.name} →
+                    </a>
+                </p>
+            `;
+        });
+
+    } else {
+        resultsBox.innerHTML = "<h3>No Results Found</h3>";
+    }
+
+});
+</script>
+
+<!-- HERO SECTION -->
+
+<section class="hero-video">
+
+    <video autoplay muted loop playsinline>
+        <source src="student.mp4" type="video/mp4">
+    </video>
+
+    <img src="image_20261203145123.jpg" class="side-pic">
+
+    <div class="hero-text">
+        <h1>Welcome to Shopzone Learning</h1>
+        <p>Learn Technology. Build Your Future.</p>
+    </div>
+
+</section>
+
+<!-- FEATURES -->
+
+<div class="features">
+
+    <div class="feature-box">
+        <h2>🎓 Expert Courses</h2>
+        <p>Learn from industry experts</p>
+    </div>
+
+    <div class="feature-box">
+        <h2>💻 Flexible Learning</h2>
+        <p>Study anytime, anywhere</p>
+    </div>
+
+    <div class="feature-box">
+        <h2>📈 Build Skills</h2>
+        <p>Be job-ready with skills</p>
+    </div>
+
+    <div class="feature-box">
+        <h2>🏆 Get Certified</h2>
+        <p>Earn recognized certificates</p>
+    </div>
+
+</div>
+
+<!-- COURSES -->
+
+<h1 class="courses-heading">Our Courses</h1>
+<p class="courses-text">Explore our popular courses and start learning today.</p>
+
+<div class="courses">
+
+    <div class="course-box">
+        <h2>HTML</h2>
+        <p>Learn to create websites from scratch.</p>
+    </div>
+
+    <div class="course-box">
+        <h2>CSS</h2>
+        <p>Learn professional website designing.</p>
+    </div>
+
+    <div class="course-box">
+        <h2>JavaScript</h2>
+        <p>Make websites interactive and dynamic.</p>
+    </div>
+
+    <div class="course-box">
+        <h2>Python</h2>
+        <p>Learn programming step by step.</p>
+    </div>
+
+</div>
+
+<!-- HOW WE WORK -->
+
+<section class="how-section">
+
+    <h1>How We Work</h1>
+
+    <p class="how-intro">
+        Discover how Shopzone Learning helps students
+        learn new skills through a simple learning process.
+    </p>
+
+    <div class="how-cards">
+
+        <div class="how-card">
+            <div class="how-icon">📚</div>
+            <h2>01. Choose Your Course</h2>
+            <p>Explore our courses and choose the subject you want to learn.</p>
+        </div>
+
+        <div class="how-card">
+            <div class="how-icon">💻</div>
+            <h2>02. Learn Online</h2>
+            <p>Study lessons and understand different topics through practical examples.</p>
+        </div>
+
+        <div class="how-card">
+            <div class="how-icon">⌨️</div>
+            <h2>03. Practice Skills</h2>
+            <p>Practice what you learn and work on useful projects.</p>
+        </div>
+
+        <div class="how-card">
+            <div class="how-icon">🏆</div>
+            <h2>04. Improve Yourself</h2>
+            <p>Continue learning, improve your skills and build your knowledge.</p>
+        </div>
+
+    </div>
+
+    <a href="my-courses.html" class="how-button">
+        Start Learning
+    </a>
+
+</section>
+
+<!-- WHY CHOOSE SHOPZONE -->
+
+<section class="why-section">
+
+    <h1>Why Choose Shopzone Learning?</h1>
+
+    <p>Discover a better way to learn and improve your skills.</p>
+
+    <div class="why-container">
+
+        <div class="why-card">
+            <h2>🎓</h2>
+            <h3>Quality Learning</h3>
+            <p>Learn useful skills through organized lessons and practical examples.</p>
+        </div>
+
+        <div class="why-card">
+            <h2>💻</h2>
+            <h3>Practical Projects</h3>
+            <p>Practice your knowledge through useful projects.</p>
+        </div>
+
+        <div class="why-card">
+            <h2>🌍</h2>
+            <h3>Learn Online</h3>
+            <p>Access learning materials through our online platform.</p>
+        </div>
+
+        <div class="why-card">
+            <h2>🚀</h2>
+            <h3>Improve Your Skills</h3>
+            <p>Build your knowledge and develop technical abilities.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="customer-feedback">
+
+    <h2>We Value Your Feedback!</h2>
+
+    <p>How was your experience with Shopzone Learning?</p>
+
+    <div class="feedback-options">
+        <button onclick="alert('Thank you for your feedback!')">😍 Excellent</button>
+        <button onclick="alert('Thank you for your feedback!')">😊 Good</button>
+        <button onclick="alert('Thank you for your feedback!')">😐 Average</button>
+        <button onclick="alert('Thank you for your feedback!')">😞 Poor</button>
+    </div>
+
+    <h3>Share Your Review</h3>
+
+    <textarea id="customerReview" placeholder="Write your feedback here..."></textarea>
+
+    <br>
+
+    <button class="submit-review" onclick="submitReview()">Submit Review</button>
+
+</section>
+
+<script>
+function submitReview() {
+    let review = document.getElementById("customerReview").value;
+
+    if (review.trim() === "") {
+        alert("Please write your feedback first.");
+    } else {
+        alert("Thank you! Your feedback has been received.");
+        document.getElementById("customerReview").value = "";
+    }
+}
+</script>
+
+
+<footer class="site-footer">
+
+    <div class="footer-container">
+
+        <div class="footer-box">
+            <h3>What Our Customers Say</h3>
+
+            <p>⭐⭐⭐⭐⭐</p>
+            <p>"Shopzone Learning is a wonderful platform. The design is beautiful and learning is easy."</p>
+            <p><strong>— Happy Student</strong></p>
+
+            <p>⭐⭐⭐⭐⭐</p>
+            <p>"I enjoyed exploring the courses. Everything is simple and well organized."</p>
+            <p><strong>— Satisfied Learner</strong></p>
+
+            <p>⭐⭐⭐⭐</p>
+            <p>"A great place to discover new skills and improve your knowledge."</p>
+            <p><strong>— Website Visitor</strong></p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Get In Touch</h3>
+
+            <p>Have a question or suggestion?</p>
+            <p>We would love to hear from you!</p>
+            <p>📧 Email: support@shopzone.com</p>
+            <p>🌐 Website: Shopzone Learning</p>
+            <p>Your feedback and suggestions help us grow.</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Shopzone Learning. All Rights Reserved.</p>
+        <p>Learn Today, Build Tomorrow.</p>
+    </div>
+
+</footer>
+
+</body>
+</html>
